@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northbridge Tech LLC | Enterprise Servers, GPU Systems & Data Center Hardware</title>
+  <meta name="description" content="Northbridge Tech LLC supplies enterprise servers, GPU-ready systems, Dell PowerEdge configurations, and data center components from Maryland, USA." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #111827;
+      --card: #ffffff;
+      --card-soft: #f5f7fb;
+      --text: #111827;
+      --muted: #6b7280;
+      --white: #ffffff;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --line: #e5e7eb;
+      --gold: #d6a94a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: #ffffff;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      background: rgba(11, 16, 32, 0.96);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 18px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), #06b6d4);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.04em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 26px;
+      align-items: center;
+      color: rgba(255,255,255,0.82);
+      font-size: 14px;
+    }
+
+    .nav-cta {
+      background: var(--blue);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(37,99,235,0.34), transparent 30%),
+        radial-gradient(circle at 80% 10%, rgba(6,182,212,0.22), transparent 32%),
+        linear-gradient(135deg, #0b1020 0%, #111827 55%, #050816 100%);
+      color: var(--white);
+      padding: 96px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #c7d2fe;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(40px, 6vw, 68px);
+      line-height: 1.02;
+      letter-spacing: -0.05em;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      color: rgba(255,255,255,0.76);
+      font-size: 18px;
+      max-width: 680px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-weight: 800;
+      transition: 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.18);
+      color: #fff;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: rgba(255,255,255,0.72);
+      font-size: 14px;
+    }
+
+    .trust-row span {
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 999px;
+      padding: 7px 11px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+    }
+
+    .hero-card h3 {
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+
+    .spec-list {
+      display: grid;
+      gap: 13px;
+    }
+
+    .spec-item {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .spec-item strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .spec-item span {
+      color: rgba(255,255,255,0.68);
+      font-size: 14px;
+    }
+
+    section {
+      padding: 78px 0;
+    }
+
+    .section-title {
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 14px 35px rgba(17,24,39,0.06);
+    }
+
+    .card h3 {
+      font-size: 21px;
+      margin-bottom: 9px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .light {
+      background: var(--card-soft);
+    }
+
+    .config-table {
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 17px 18px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      background: #0f172a;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    td {
+      color: #374151;
+      font-size: 15px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .quote {
+      background: linear-gradient(135deg, #0f172a, #111827);
+      color: #fff;
+    }
+
+    .quote-box {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .quote h2 {
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      margin-bottom: 16px;
+    }
+
+    .quote p {
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 18px;
+    }
+
+    form {
+      background: #fff;
+      border-radius: 24px;
+      padding: 24px;
+      color: var(--text);
+      display: grid;
+      gap: 14px;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 800;
+      color: #374151;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .contact-strip {
+      margin-top: 22px;
+      display: grid;
+      gap: 10px;
+      color: rgba(255,255,255,0.84);
+      font-size: 15px;
+    }
+
+    footer {
+      background: #050816;
+      color: rgba(255,255,255,0.72);
+      padding: 34px 0;
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      nav ul {
+        display: none;
+      }
+
+      .hero-grid,
+      .quote-box {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-4,
+      .grid-3 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-4,
+      .grid-3,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 72px 0 58px;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+
+      .brand {
+        font-size: 15px;
+      }
+
+      th, td {
+        padding: 13px 12px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <div class="brand-mark">NB</div>
+        <span>NORTHBRIDGE TECH</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#configs">Configurations</a></li>
+          <li><a href="#why-us">Why Us</a></li>
+          <li><a href="#quote" class="nav-cta">Request Quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">U.S.-based enterprise server supplier · Potomac, Maryland</div>
+          <h1>Enterprise Servers, GPU Systems & Data Center Hardware</h1>
+          <p>
+            Northbridge Tech LLC supplies Dell PowerEdge servers, GPU-ready systems, AI deployment hardware, storage components, rails, caddies, memory, SSDs, NICs, and power supplies for resellers, IT teams, labs, and data center projects.
+          </p>
+          <div class="hero-actions">
+            <a href="#quote" class="btn btn-primary">Request a Quote</a>
+            <a href="#configs" class="btn btn-secondary">View Popular Configurations</a>
+          </div>
+          <div class="trust-row">
+            <span>Dell PowerEdge Focus</span>
+            <span>GPU-Ready Builds</span>
+            <span>Bulk Order Support</span>
+            <span>U.S. Shipping</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h3>Common Requests We Support</h3>
+          <div class="spec-list">
+            <div class="spec-item">
+              <strong>Dell PowerEdge R740 / R750 / R760</strong>
+              <span>Virtualization, storage, database, and general enterprise workloads.</span>
+            </div>
+            <div class="spec-item">
+              <strong>GPU-Ready AI Servers</strong>
+              <span>V100, A100, L40S, H100-ready planning and system configuration.</span>
+            </div>
+            <div class="spec-item">
+              <strong>Server Parts & Components</strong>
+              <span>HDD trays, rails, PSUs, memory, SSDs, NICs, and adapters.</span>
+            </div>
+            <div class="spec-item">
+              <strong>Custom Build Requests</strong>
+              <span>Tell us your workload, budget, quantity, and shipping destination.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="container">
+        <div class="section-title">
+          <h2>Hardware Categories</h2>
+          <p>From complete server systems to high-demand replacement parts, we help buyers source practical enterprise hardware with clear configuration options.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <span class="tag">Servers</span>
+            <h3>Dell PowerEdge Systems</h3>
+            <p>R740, R750, R760 and related rack server configurations for IT infrastructure, virtualization, storage, and resale.</p>
+          </div>
+          <div class="card">
+            <span class="tag">AI Hardware</span>
+            <h3>GPU-Ready Servers</h3>
+            <p>Systems configured for inference, deep learning, model testing, and private AI deployment projects.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Components</span>
+            <h3>Server Parts</h3>
+            <p>Drive trays, rails, caddies, PSUs, RAM, SSDs, network cards, risers, and related data center components.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Custom</span>
+            <h3>Build-to-Order</h3>
+            <p>Share your target workload, budget, and quantity. We can help match the right platform and configuration.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="configs" class="light">
+      <div class="container">
+        <div class="section-title">
+          <h2>Popular Server Configurations</h2>
+          <p>Use these as starting points. Final configuration, availability, and pricing depend on inventory and customer requirements.</p>
+        </div>
+
+        <div class="config-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Use Case</th>
+                <th>Suggested Platform</th>
+                <th>Common Configuration</th>
+                <th>Best For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cash-flow server resale</td>
+                <td>Dell PowerEdge R740</td>
+                <td>Dual Xeon Scalable CPU, 128GB–512GB RAM, SSD/HDD options</td>
+                <td>SMB IT, virtualization, storage, general workloads</td>
+              </tr>
+              <tr>
+                <td>Entry AI / GPU server</td>
+                <td>Dell PowerEdge R740 GPU-ready</td>
+                <td>1–2 GPUs, high-wattage PSU, proper risers and airflow planning</td>
+                <td>AI testing, inference, CUDA workloads, labs</td>
+              </tr>
+              <tr>
+                <td>Newer enterprise platform</td>
+                <td>Dell PowerEdge R750 / R760</td>
+                <td>Higher-core CPU options, DDR4/DDR5 depending on generation, NVMe options</td>
+                <td>Higher-margin enterprise projects and custom quotes</td>
+              </tr>
+              <tr>
+                <td>Parts and recurring sales</td>
+                <td>Dell server components</td>
+                <td>HDD trays, rails, caddies, PSUs, NICs, RAM, SSDs</td>
+                <td>eBay sales, resellers, repair shops, IT maintenance</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-us">
+      <div class="container">
+        <div class="section-title">
+          <h2>Why Buyers Work With Northbridge Tech</h2>
+          <p>We focus on practical server sourcing, clear communication, and configuration support for business buyers.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Enterprise Hardware Focus</h3>
+            <p>We focus on Dell PowerEdge servers, GPU platforms, and data center components instead of broad consumer electronics.</p>
+          </div>
+          <div class="card">
+            <h3>U.S.-Based Support</h3>
+            <p>Based in Potomac, Maryland, we support domestic buyers with faster communication and practical shipping options.</p>
+          </div>
+          <div class="card">
+            <h3>Configuration Guidance</h3>
+            <p>We help match CPU, RAM, storage, GPU, risers, power, and chassis requirements to the buyer's real workload.</p>
+          </div>
+          <div class="card">
+            <h3>Bulk Order Friendly</h3>
+            <p>We can support reseller requests, repeat purchasing, and quantity-based quotes when inventory is available.</p>
+          </div>
+          <div class="card">
+            <h3>Parts Availability</h3>
+            <p>High-demand replacement components can be quoted separately or bundled with complete server systems.</p>
+          </div>
+          <div class="card">
+            <h3>Fast Quote Response</h3>
+            <p>Send your target configuration and destination. We typically respond within 12 business hours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quote" class="quote">
+      <div class="container quote-box">
+        <div>
+          <h2>Request a Server Quote</h2>
+          <p>Tell us what you need. Include the model, quantity, target budget, required components, and shipping destination.</p>
+          <p>For urgent requests, email us directly:</p>
+          <div class="contact-strip">
+            <div><strong>Email:</strong> <a href="mailto:info@northbridgetech.us">info@northbridgetech.us</a></div>
+            <div><strong>Location:</strong> Potomac, Maryland, USA</div>
+            <div><strong>Response:</strong> Typically within 12 business hours</div>
+          </div>
+        </div>
+
+        <!-- This form uses mailto. For a professional form, connect it to Formspree, Netlify Forms, HubSpot, or your website builder form handler. -->
+        <form action="mailto:info@northbridgetech.us" method="post" enctype="text/plain">
+          <div class="form-row">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="Name" type="text" placeholder="Your name" required />
+            </div>
+            <div>
+              <label for="company">Company</label>
+              <input id="company" name="Company" type="text" placeholder="Company name" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="Email" type="email" placeholder="you@company.com" required />
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="Phone" type="text" placeholder="Phone number" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="product">Product Needed</label>
+              <select id="product" name="Product Needed">
+                <option>Dell PowerEdge Server</option>
+                <option>GPU Server</option>
+                <option>Server Parts / Components</option>
+                <option>Custom Configuration</option>
+                <option>Bulk Order</option>
+              </select>
+            </div>
+            <div>
+              <label for="quantity">Quantity</label>
+              <input id="quantity" name="Quantity" type="text" placeholder="Example: 1, 5, 20" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="budget">Target Budget</label>
+              <input id="budget" name="Target Budget" type="text" placeholder="Example: $1,500 / unit" />
+            </div>
+            <div>
+              <label for="destination">Shipping Destination</label>
+              <input id="destination" name="Shipping Destination" type="text" placeholder="City, State or Country" />
+            </div>
+          </div>
+
+          <div>
+            <label for="message">Configuration / Notes</label>
+            <textarea id="message" name="Configuration Notes" placeholder="Example: R740, dual CPU, 256GB RAM, 8-bay LFF, dual PSU, rails, 1x V100 GPU..."></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Send Quote Request</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Northbridge Tech LLC. All Rights Reserved.</div>
+      <div>Enterprise Servers · GPU Systems · Data Center Hardware</div>
+    </div>
+  </footer>
+</body>
+</html>
